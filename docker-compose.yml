@@ -13,6 +13,18 @@ services:
     env_file:
       - .env
 
+    develop:
+      watch:
+        - action: sync
+          path: ./back
+          target: /app
+          ignore:
+            - venv/
+            - __pycache__/
+            - "*.pyc"
+        - action: rebuild
+          path: ./back/requirements.txt
+
   front:
     container_name: frontend
     build:
@@ -21,6 +33,12 @@ services:
       - "80:80"
     depends_on:
       - back
+    
+    develop:
+      watch:
+        - action: sync
+          path: ./front
+          target: /usr/share/nginx/html
 
   postgres:
     image: postgres:15
