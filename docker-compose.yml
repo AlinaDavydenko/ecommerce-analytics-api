@@ -12,16 +12,11 @@ services:
       - redis
     env_file:
       - .env
+    volumes:
+      - ./back:/app
 
     develop:
       watch:
-        - action: sync
-          path: ./back
-          target: /app
-          ignore:
-            - venv/
-            - __pycache__/
-            - "*.pyc"
         - action: rebuild
           path: ./back/requirements.txt
 
